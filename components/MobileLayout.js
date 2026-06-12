@@ -364,6 +364,28 @@ export default function MobileLayout() {
                 </div>
             </section>
 
+            {/* Desktop experience teaser */}
+            <section className="px-6 py-8" style={{ borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
+                <div
+                    className="rounded-xl overflow-hidden"
+                    style={{ background: "rgba(20,20,40,0.6)", border: "1px solid rgba(0,120,212,0.3)" }}
+                >
+                    <img
+                        src="/desktop_preview.jpg"
+                        alt="PDOS desktop experience — windowed apps, taskbar, and spotlight search"
+                        className="w-full h-auto"
+                        loading="lazy"
+                    />
+                    <div className="p-4">
+                        <p className="text-sm font-semibold text-white/90">There&apos;s a whole OS in here</p>
+                        <p className="text-xs text-white/50 mt-1 leading-relaxed">
+                            On a larger screen this site boots into PDOS — a desktop with draggable windows,
+                            a terminal, games, and hidden achievements.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
             {/* Footer */}
             <footer className="px-6 py-8 text-center">
                 <p className="text-xs text-white/30">

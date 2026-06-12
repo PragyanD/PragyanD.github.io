@@ -3,7 +3,9 @@ import { getJSON, setJSON, STORAGE_KEYS } from '../lib/storage';
 
 const NotificationContext = createContext(null);
 
-const NOTIFICATION_LIMIT = 3;
+// One visible toast at a time — extra notifications queue up behind it so the
+// first minute of a visit doesn't stack competing messages.
+const NOTIFICATION_LIMIT = 1;
 const AUTO_DISMISS_MS = 4000;
 
 function getShownNotifications() {

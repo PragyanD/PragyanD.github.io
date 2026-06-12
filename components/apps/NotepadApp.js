@@ -44,7 +44,7 @@ export default function NotepadApp({ darkTheme = false }) {
         className="flex items-center px-4 py-2 flex-shrink-0 text-xs gap-4"
         style={{ background: headerBg, borderBottom: `1px solid ${headerBorder}`, color: text, opacity: 0.6 }}
       >
-        <span>easter_eggs.txt</span>
+        <span>easter eggs.txt</span>
         <span style={{ marginLeft: "auto" }}>Read Only</span>
       </div>
       {/* Content */}

@@ -37,7 +37,7 @@ function Calendar({ onClose }) {
     return (
         <div
             data-calendar
-            className="absolute z-[200] rounded-2xl shadow-2xl"
+            className="absolute z-[200] rounded-xl shadow-2xl"
             style={{
                 bottom: "calc(100% + 8px)",
                 right: 0,

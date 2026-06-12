@@ -10,7 +10,7 @@ export default function DisplaySettings({ open, onClose, darkTheme, onToggleDark
                 role="dialog"
                 aria-modal="true"
                 aria-label="Display Settings"
-                className="rounded-2xl p-6 shadow-2xl border border-white/10"
+                className="rounded-xl p-6 shadow-2xl border border-white/10"
                 style={{ background: "rgba(18,18,30,0.95)", backdropFilter: "blur(40px)", width: 300 }}
                 onClick={e => e.stopPropagation()}
                 ref={(node) => {

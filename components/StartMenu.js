@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import profilePic from "../public/profilePic.jpg";
 import { APPS_CONFIG, renderWindowIcon } from "../lib/apps.config";
+import { getJSON, STORAGE_KEYS } from "../lib/storage";
 
 const LINKS = [
     {
@@ -46,6 +47,11 @@ export default function StartMenu({ open, onClose, onOpenApp, onRestart }) {
     }, [open]);
 
     if (!open) return null;
+
+    const recentApps = getJSON(STORAGE_KEYS.RECENT_APPS, [])
+        .map(id => APPS_CONFIG.find(a => a.id === id))
+        .filter(Boolean)
+        .slice(0, 3);
 
     return (
         <>
@@ -161,23 +167,27 @@ export default function StartMenu({ open, onClose, onOpenApp, onRestart }) {
                         ))}
                     </div>
 
-                    {/* Skills quick-view */}
-                    <div className="mt-4">
-                        <p className="text-xs font-semibold mb-2 px-1" style={{ color: "rgba(255,255,255,0.35)", letterSpacing: "0.08em", textTransform: "uppercase" }}>
-                            Skills
-                        </p>
-                        <div className="flex flex-wrap gap-1.5">
-                            {["Python", "C/C++", "JavaScript", "Java", "React", "Docker", "AWS", "Flask", "PyTorch"].map((s) => (
-                                <span
-                                    key={s}
-                                    className="px-2 py-0.5 rounded text-xs"
-                                    style={{ background: "rgba(0,120,212,0.2)", color: "rgba(100,180,255,0.9)", border: "1px solid rgba(0,120,212,0.3)" }}
-                                >
-                                    {s}
-                                </span>
-                            ))}
+                    {/* Recently opened apps */}
+                    {recentApps.length > 0 && (
+                        <div className="mt-4">
+                            <p className="text-xs font-semibold mb-2 px-1" style={{ color: "rgba(255,255,255,0.35)", letterSpacing: "0.08em", textTransform: "uppercase" }}>
+                                Recent
+                            </p>
+                            <div className="flex flex-col gap-0.5">
+                                {recentApps.map((app) => (
+                                    <button
+                                        key={app.id}
+                                        onClick={() => { onOpenApp(app.id); onClose(); }}
+                                        className="hover-pill flex items-center gap-2.5 px-2 py-1.5 rounded-md text-xs font-medium text-left"
+                                        style={{ color: "rgba(255,255,255,0.65)" }}
+                                    >
+                                        <span className="w-4 h-4 flex items-center justify-center flex-shrink-0">{renderWindowIcon(app)}</span>
+                                        {app.label}
+                                    </button>
+                                ))}
+                            </div>
                         </div>
-                    </div>
+                    )}
                 </div>
             </div>
         </>

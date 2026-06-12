@@ -6,7 +6,8 @@ export default function NotificationCenter() {
     if (notifications.length === 0) return null;
 
     return (
-        <div className="fixed top-4 right-4 flex flex-col gap-2 z-[600] pointer-events-none" style={{ maxWidth: 340 }} aria-live="polite">
+        // right: 128 offsets the stack left of the desktop icon column so toasts never cover icons
+        <div className="fixed top-4 flex flex-col gap-2 z-[600] pointer-events-none" style={{ maxWidth: 340, right: 128 }} aria-live="polite">
             {notifications.map((n) => (
                 <div
                     key={n.nid}

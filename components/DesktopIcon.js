@@ -1,6 +1,6 @@
 import { useState, useRef } from "react";
 
-const ICON_W = 80;
+const ICON_W = 92;
 const ICON_H = 104; // 60px icon + label + padding (approximate)
 const TASKBAR_H = 48;
 const SNAP = 16;
@@ -57,7 +57,7 @@ export default function DesktopIcon({ icon, label, onDoubleClick, style }) {
                 setTimeout(() => {
                     setClicking(false);
                     onDoubleClick?.();
-                }, 200);
+                }, 120);
             } else {
                 // Snap to nearest 16px grid on release
                 setPos(p => ({
@@ -84,7 +84,7 @@ export default function DesktopIcon({ icon, label, onDoubleClick, style }) {
             onDragStart={(e) => e.preventDefault()}
             className="flex flex-col items-center gap-1.5 p-2 rounded-lg transition-all group focus:outline-none"
             style={{
-                width: 80,
+                width: ICON_W,
                 transform: `translate(${pos.x}px, ${pos.y}px) ${clicking ? "scale(1.2)" : "scale(1)"}`,
                 transition: dragging.current ? "none" : clicking ? "transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease" : "transform 0.2s ease",
                 filter: clicking ? "brightness(1.2)" : "none",
@@ -130,8 +130,8 @@ export default function DesktopIcon({ icon, label, onDoubleClick, style }) {
                     WebkitTextStroke: "0.3px rgba(0,0,0,0.5)",
                     backdropFilter: "blur(4px)",
                     background: "rgba(0,0,0,0.25)",
-                    maxWidth: 76,
-                    wordBreak: "break-word",
+                    maxWidth: 88,
+                    overflowWrap: "break-word",
                     fontSize: 11,
                 }}
             >

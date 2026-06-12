@@ -21,6 +21,9 @@ export default function Spotlight({ isOpen, onClose, onOpenApp }) {
         ),
     [query]);
 
+    // The type label only carries information when results mix types
+    const showTypeLabel = useMemo(() => new Set(filtered.map(i => i.type)).size > 1, [filtered]);
+
     useEffect(() => {
         if (isOpen) {
             setQuery('');
@@ -94,7 +97,9 @@ export default function Spotlight({ isOpen, onClose, onOpenApp }) {
                                     </div>
                                     <div className="flex-1 min-w-0">
                                         <p className="text-sm font-medium text-white/90">{item.name}</p>
-                                        <p className="text-xs text-white/30 uppercase tracking-widest mt-0.5">{item.type}</p>
+                                        {showTypeLabel && (
+                                            <p className="text-xs text-white/30 uppercase tracking-widest mt-0.5">{item.type}</p>
+                                        )}
                                     </div>
                                     {index === selectedIndex && (
                                         <span className="text-xs text-white/40 font-mono">ENTER</span>

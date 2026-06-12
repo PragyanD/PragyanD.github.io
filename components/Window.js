@@ -23,6 +23,7 @@ function Window({
     themeColor = '#0078d4',
     maximized = false,
     onMaximize,
+    darkTheme = false,
 }) {
     const [pos, setPos] = useState(() => {
         const saved = getJSON(STORAGE_KEYS.windowState(id));
@@ -270,7 +271,11 @@ function Window({
                 className="flex items-center gap-2 px-3 flex-shrink-0 cursor-default transition-colors duration-200"
                 style={{
                     height: 38,
-                    background: focused ? `${themeColor}1e` : "rgba(10, 10, 20, 0.15)",
+                    // Dark base layer keeps the title readable over bright wallpapers;
+                    // the theme tint sits on top of it instead of directly on the wallpaper.
+                    background: focused
+                        ? `linear-gradient(${themeColor}30, ${themeColor}1e), linear-gradient(rgba(15,15,30,0.55), rgba(15,15,30,0.55))`
+                        : "rgba(10, 10, 20, 0.35)",
                     backdropFilter: "blur(20px)",
                     borderBottom: "1px solid rgba(255,255,255,0.12)",
                 }}
@@ -308,7 +313,7 @@ function Window({
                 {/* Title */}
                 <div className="flex-1 flex items-center justify-center gap-1.5 pointer-events-none text-center">
                     {icon && <div className="w-4 h-4 flex items-center justify-center flex-shrink-0" style={{ opacity: focused ? 1 : 0.4 }}>{icon}</div>}
-                    <span className="text-xs font-medium truncate max-w-[200px]" style={{ color: focused ? "rgba(255,255,255,0.75)" : "rgba(255,255,255,0.3)" }}>
+                    <span className="text-xs font-medium truncate max-w-[200px]" style={{ color: focused ? "rgba(255,255,255,0.92)" : "rgba(255,255,255,0.45)" }}>
                         {title}
                     </span>
                 </div>
@@ -318,7 +323,7 @@ function Window({
             </div>
 
             {/* Content */}
-            <div className="flex-1 overflow-hidden relative" style={{ background: "#f3f3f3" }}>
+            <div className="flex-1 overflow-hidden relative" style={{ background: darkTheme ? "#0a0a1e" : "#f3f3f3" }}>
                 {children}
             </div>
 

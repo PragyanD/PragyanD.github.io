@@ -1,17 +1,17 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 
 const BOOT_LOG = [
-    { text: 'BIOS Version 2.0.26 - Pragyan Labs', delay: 200 },
-    { text: 'CPU: Pragyan Core™ i9 @ 5.2GHz', delay: 400 },
-    { text: 'Memory Test: 65536MB OK', delay: 600 },
-    { text: 'Detecting Primary Master... OK', delay: 300 },
-    { text: 'Detecting Secondary Master... OK', delay: 200 },
-    { text: 'Verifying DMI Pool Data...', delay: 800 },
-    { text: 'Booting PDOS kernel...', delay: 400 },
-    { text: 'Loading UI modules...', delay: 300 },
-    { text: 'Mounting /Users/pragyan/desktop...', delay: 500 },
-    { text: 'Starting XServer...', delay: 400 },
-    { text: 'Welcome to PDOS!', delay: 200 },
+    { text: 'BIOS Version 2.0.26 - Pragyan Labs', delay: 100 },
+    { text: 'CPU: Pragyan Core™ i9 @ 5.2GHz', delay: 200 },
+    { text: 'Memory Test: 65536MB OK', delay: 300 },
+    { text: 'Detecting Primary Master... OK', delay: 150 },
+    { text: 'Detecting Secondary Master... OK', delay: 100 },
+    { text: 'Verifying DMI Pool Data...', delay: 400 },
+    { text: 'Booting PDOS kernel...', delay: 200 },
+    { text: 'Loading UI modules...', delay: 150 },
+    { text: 'Mounting /Users/pragyan/desktop...', delay: 250 },
+    { text: 'Starting XServer...', delay: 200 },
+    { text: 'Welcome to PDOS!', delay: 100 },
 ];
 
 export default function BootSequence({ onComplete }) {
@@ -34,9 +34,16 @@ export default function BootSequence({ onComplete }) {
         containerRef.current?.focus();
     }, []);
 
-    // Show the skip hint after 1.5 seconds
+    // Respect prefers-reduced-motion: skip the animated boot entirely
     useEffect(() => {
-        const timer = setTimeout(() => setShowSkipHint(true), 1500);
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            handleSkip();
+        }
+    }, [handleSkip]);
+
+    // Show the skip hint after 1 second
+    useEffect(() => {
+        const timer = setTimeout(() => setShowSkipHint(true), 1000);
         return () => clearTimeout(timer);
     }, []);
 
@@ -52,7 +59,7 @@ export default function BootSequence({ onComplete }) {
                 setLines(prev => [...prev, entry.text]);
                 timerId = setTimeout(addLine, entry.delay);
             } else {
-                timerId = setTimeout(() => { if (!cancelled) setPhase('loading'); }, 500);
+                timerId = setTimeout(() => { if (!cancelled) setPhase('loading'); }, 300);
             }
         };
         timerId = setTimeout(addLine, 0);
@@ -143,7 +150,7 @@ export default function BootSequence({ onComplete }) {
 
             {/* Skip hint */}
             {showSkipHint && (
-                <div className="absolute bottom-8 left-0 right-0 text-center text-xs text-white/20 tracking-widest uppercase transition-opacity duration-700 animate-pulse">
+                <div className="absolute bottom-8 left-0 right-0 text-center text-xs text-white/45 tracking-widest uppercase transition-opacity duration-700 animate-pulse">
                     Press any key or click to skip
                 </div>
             )}
