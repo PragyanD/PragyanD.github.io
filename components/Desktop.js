@@ -19,6 +19,8 @@ import { AchievementProvider, useAchievements } from "../contexts/AchievementCon
 import NotificationCenter from "./NotificationCenter";
 import { PopupMenu, MenuItem, MenuDivider } from "./ui/PopupMenu";
 import { trackAppOpen, trackSession } from "../lib/analytics";
+import { extractVibrantColor, DEFAULT_ACCENT } from "../lib/color";
+import { playOpenSound, playCloseSound, playMinimizeSound } from "../lib/uiSounds";
 
 const APPS = Object.fromEntries(
     APPS_CONFIG.map(app => [app.id, {
@@ -121,6 +123,10 @@ function DesktopInner({ onRestart }) {
 
     const { volume, setVolume, isPlaying, setIsPlaying, soundOpen, setSoundOpen } = useAudio();
 
+    // Ref keeps the sound-playing callbacks stable across volume changes
+    const volumeRef = useRef(volume);
+    volumeRef.current = volume;
+
     const { notify } = useNotifications();
     const { unlock, isUnlocked } = useAchievements();
 
@@ -159,6 +165,7 @@ function DesktopInner({ onRestart }) {
     const openApp = useCallback((appId) => {
         rawOpenApp(appId);
         trackAppOpen(appId);
+        playOpenSound(volumeRef.current);
 
         // Track recent apps for the Start menu
         const recent = getJSON(STORAGE_KEYS.RECENT_APPS, []);
@@ -183,6 +190,16 @@ function DesktopInner({ onRestart }) {
         // Specific achievements
         if (appId === 'trash') unlock('archaeologist');
     }, [rawOpenApp, notify, unlock]);
+
+    const closeAppWithSound = useCallback((appId) => {
+        playCloseSound(volumeRef.current);
+        closeApp(appId);
+    }, [closeApp]);
+
+    const minimizeAppWithSound = useCallback((appId) => {
+        playMinimizeSound(volumeRef.current);
+        minimizeApp(appId);
+    }, [minimizeApp]);
 
     // Multitasker achievement: 4+ windows open
     useEffect(() => {
@@ -252,11 +269,11 @@ function DesktopInner({ onRestart }) {
             if (topWindow) {
                 if ((e.metaKey || e.ctrlKey) && e.key === 'w') {
                     e.preventDefault();
-                    closeApp(topWindow);
+                    closeAppWithSound(topWindow);
                 }
                 if ((e.metaKey || e.ctrlKey) && e.key === 'm') {
                     e.preventDefault();
-                    minimizeApp(topWindow);
+                    minimizeAppWithSound(topWindow);
                 }
             }
         };
@@ -298,17 +315,32 @@ function DesktopInner({ onRestart }) {
     }, [wallpaperCssValue]);
 
     useEffect(() => {
+        const setAccent = ({ r, g, b }) => {
+            const root = document.documentElement.style;
+            root.setProperty('--accent-r', r);
+            root.setProperty('--accent-g', g);
+            root.setProperty('--accent-b', b);
+            root.setProperty('--os-accent', `rgb(${r}, ${g}, ${b})`);
+        };
         const img = new window.Image();
         img.onload = () => {
             const canvas = samplerCanvasRef.current;
             if (!canvas) return;
             const W = 80;
+            const ctx = canvas.getContext('2d');
+
+            // Pass 1: full image at low res → vibrant accent color for OS chrome
+            const fullH = Math.max(1, Math.round(W * img.naturalHeight / img.naturalWidth));
+            canvas.width = W;
+            canvas.height = fullH;
+            ctx.drawImage(img, 0, 0, W, fullH);
+            setAccent(extractVibrantColor(ctx.getImageData(0, 0, W, fullH).data));
+
+            // Pass 2: bottom strip average → taskbar tint
             const srcY = Math.floor(img.naturalHeight * 0.8);
             const srcH = img.naturalHeight - srcY;
             const H = Math.max(1, Math.round(W * srcH / img.naturalWidth));
-            canvas.width = W;
             canvas.height = H;
-            const ctx = canvas.getContext('2d');
             ctx.drawImage(img, 0, srcY, img.naturalWidth, srcH, 0, 0, W, H);
             const d = ctx.getImageData(0, 0, W, H).data;
             let r = 0, g = 0, b = 0;
@@ -323,6 +355,7 @@ function DesktopInner({ onRestart }) {
             document.documentElement.style.setProperty('--taskbar-tint-b', tb);
         };
         img.onerror = () => {
+            setAccent(DEFAULT_ACCENT);
             document.documentElement.style.setProperty('--taskbar-tint-r', 10);
             document.documentElement.style.setProperty('--taskbar-tint-g', 10);
             document.documentElement.style.setProperty('--taskbar-tint-b', 20);
@@ -448,8 +481,8 @@ function DesktopInner({ onRestart }) {
                         initialHeight={app.height}
                         initialX={app.initialX}
                         initialY={app.initialY}
-                        onClose={closeApp}
-                        onMinimize={minimizeApp}
+                        onClose={closeAppWithSound}
+                        onMinimize={minimizeAppWithSound}
                         onFocus={focusApp}
                         zIndex={zIndex}
                         isMinimizing={minimizing === appId}
@@ -489,8 +522,8 @@ function DesktopInner({ onRestart }) {
                 onRestoreWindow={openApp}
                 onOpenApp={openApp}
                 onVolumeClick={() => setSoundOpen(prev => !prev)}
-                onCloseApp={closeApp}
-                onMinimizeApp={minimizeApp}
+                onCloseApp={closeAppWithSound}
+                onMinimizeApp={minimizeAppWithSound}
                 onMaximizeApp={toggleMaximize}
                 onBringToFront={focusApp}
                 onSendToBack={sendToBack}

@@ -3,6 +3,7 @@ import Image from "next/image";
 import profilePic from "../public/profilePic.jpg";
 import { APPS_CONFIG, renderWindowIcon } from "../lib/apps.config";
 import { getJSON, STORAGE_KEYS } from "../lib/storage";
+import { ACCENT_RGB } from "../lib/color";
 
 const LINKS = [
     {
@@ -93,8 +94,8 @@ export default function StartMenu({ open, onClose, onOpenApp, onRestart }) {
                             style={{
                                 width: 70,
                                 height: 70,
-                                border: "3px solid rgba(0,120,212,0.8)",
-                                boxShadow: "0 0 20px rgba(0,120,212,0.4)",
+                                border: `3px solid rgba(${ACCENT_RGB}, 0.8)`,
+                                boxShadow: `0 0 20px rgba(${ACCENT_RGB}, 0.4)`,
                             }}
                         >
                             <Image src={profilePic} alt="Pragyan Das" width={70} height={70} style={{ objectFit: "cover" }} />

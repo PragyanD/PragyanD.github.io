@@ -5,6 +5,7 @@ import favicon from "../public/favicon.png";
 import { APPS_CONFIG, renderWindowIcon } from "../lib/apps.config";
 import { getJSON, setJSON, STORAGE_KEYS } from "../lib/storage";
 import { PopupMenu, MenuItem, MenuDivider } from "./ui/PopupMenu";
+import { ACCENT_RGB } from "../lib/color";
 
 const APP_META = Object.fromEntries(
     APPS_CONFIG.map(app => [app.id, { icon: renderWindowIcon(app), label: app.label }])
@@ -71,7 +72,7 @@ function Calendar({ onClose }) {
                         className="flex items-center justify-center rounded-full aspect-square text-[11px]"
                         style={{
                             color: isToday(d) ? "#fff" : d ? "rgba(255,255,255,0.7)" : "transparent",
-                            background: isToday(d) ? "#0078d4" : "transparent",
+                            background: isToday(d) ? `rgb(${ACCENT_RGB})` : "transparent",
                             fontWeight: isToday(d) ? 600 : 400,
                         }}
                     >
@@ -333,7 +334,7 @@ export default function Taskbar({
                 className="flex items-center gap-2 px-3 h-full transition-all flex-shrink-0"
                 style={{
                     minWidth: 56,
-                    background: startOpen ? "rgba(0,120,212,0.25)" : "transparent",
+                    background: startOpen ? `rgba(${ACCENT_RGB}, 0.25)` : "transparent",
                     borderRight: "1px solid rgba(255,255,255,0.06)",
                 }}
                 onMouseEnter={(e) => { if (!startOpen) e.currentTarget.style.background = "rgba(255,255,255,0.07)"; }}
@@ -344,7 +345,7 @@ export default function Taskbar({
                     style={{
                         width: 30,
                         height: 30,
-                        border: startOpen ? "2px solid #0078d4" : "2px solid rgba(255,255,255,0.2)",
+                        border: startOpen ? `2px solid rgb(${ACCENT_RGB})` : "2px solid rgba(255,255,255,0.2)",
                         transition: "all 0.2s ease",
                     }}
                 >
@@ -395,9 +396,9 @@ export default function Taskbar({
                                 aria-label={`${meta.label} — ${isMin ? "minimized" : "open"}`}
                                 className="pill-appear flex items-center gap-1.5 px-3 py-1 rounded text-xs"
                                 style={{
-                                    background: isMin ? "rgba(255,255,255,0.05)" : "rgba(0,120,212,0.2)",
+                                    background: isMin ? "rgba(255,255,255,0.05)" : `rgba(${ACCENT_RGB}, 0.2)`,
                                     color: isMin ? "rgba(255,255,255,0.5)" : "rgba(255,255,255,0.85)",
-                                    border: isMin ? "1px solid rgba(255,255,255,0.07)" : "1px solid rgba(0,120,212,0.4)",
+                                    border: isMin ? "1px solid rgba(255,255,255,0.07)" : `1px solid rgba(${ACCENT_RGB}, 0.4)`,
                                     height: 32,
                                     flexShrink: 0,
                                     opacity: isDragged ? 0.45 : 1,
@@ -413,11 +414,11 @@ export default function Taskbar({
                                 }}
                                 onMouseEnter={(e) => {
                                     if (!isDragged && !dragId)
-                                        e.currentTarget.style.background = "rgba(0,120,212,0.3)";
+                                        e.currentTarget.style.background = `rgba(${ACCENT_RGB}, 0.3)`;
                                 }}
                                 onMouseLeave={(e) => {
                                     if (!isDragged)
-                                        e.currentTarget.style.background = isMin ? "rgba(255,255,255,0.05)" : "rgba(0,120,212,0.2)";
+                                        e.currentTarget.style.background = isMin ? "rgba(255,255,255,0.05)" : `rgba(${ACCENT_RGB}, 0.2)`;
                                 }}
                             >
                                 <div className="w-4 h-4 flex items-center justify-center flex-shrink-0">{meta.icon}</div>

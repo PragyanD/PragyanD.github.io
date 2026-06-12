@@ -69,14 +69,17 @@ export default function Home() {
         <meta property="og:url" content="https://pragyand.github.io" />
         <meta property="og:title" content="Pragyan Das — Software Engineer" />
         <meta property="og:description" content="Explore my interactive desktop OS portfolio featuring projects, experience, and resume." />
-        <meta property="og:image" content="https://pragyand.github.io/favicon.png" />
+        <meta property="og:image" content="https://pragyand.github.io/og_image.jpg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="PDOS — an interactive desktop OS portfolio with windowed apps" />
         <meta property="og:site_name" content="PDOS" />
 
         {/* Twitter Card */}
-        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Pragyan Das — Software Engineer" />
         <meta name="twitter:description" content="Explore my interactive desktop OS portfolio featuring projects, experience, and resume." />
-        <meta name="twitter:image" content="https://pragyand.github.io/favicon.png" />
+        <meta name="twitter:image" content="https://pragyand.github.io/og_image.jpg" />
 
         {/* Google Search Console verification */}
         <meta name="google-site-verification" content="JvnKHVqiGJCAFCVpiUHze6qvOx8xvj-1fGDqOfXcB7g" />

@@ -1,4 +1,5 @@
 import { useState, useRef } from "react";
+import { ACCENT_RGB } from "../lib/color";
 
 const ICON_W = 92;
 const ICON_H = 104; // 60px icon + label + padding (approximate)
@@ -108,9 +109,9 @@ export default function DesktopIcon({ icon, label, onDoubleClick, style }) {
                     transition: "all 0.15s ease",
                 }}
                 onMouseEnter={(e) => {
-                    e.currentTarget.style.background = "rgba(0,120,212,0.3)";
-                    e.currentTarget.style.borderColor = "rgba(0,120,212,0.6)";
-                    e.currentTarget.style.boxShadow = "0 4px 20px rgba(0,120,212,0.4)";
+                    e.currentTarget.style.background = `rgba(${ACCENT_RGB}, 0.3)`;
+                    e.currentTarget.style.borderColor = `rgba(${ACCENT_RGB}, 0.6)`;
+                    e.currentTarget.style.boxShadow = `0 4px 20px rgba(${ACCENT_RGB}, 0.4)`;
                 }}
                 onMouseLeave={(e) => {
                     e.currentTarget.style.background = "rgba(255,255,255,0.08)";

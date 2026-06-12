@@ -3,6 +3,10 @@
 @tailwind utilities;
 
 :root {
+  /* Accent channels are re-derived from the active wallpaper at runtime (lib/color.js) */
+  --accent-r: 0;
+  --accent-g: 120;
+  --accent-b: 212;
   --os-accent: #0078d4;
   --os-accent-hover: #106ebe;
   --os-taskbar-bg: rgba(10, 10, 20, 0.88);

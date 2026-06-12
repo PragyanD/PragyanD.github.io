@@ -2,6 +2,7 @@ import { useState, useRef, useCallback, useEffect, useMemo, memo } from "react";
 import { createPortal } from "react-dom";
 import { getJSON, setJSON, STORAGE_KEYS } from "../lib/storage";
 import { PopupMenu, MenuItem, MenuDivider } from "./ui/PopupMenu";
+import { ACCENT_RGB } from "../lib/color";
 
 function Window({
     id,
@@ -357,8 +358,8 @@ function Window({
                         top: 0,
                         width: '50%',
                         height: 'calc(100vh - 48px)',
-                        border: '2px dashed rgba(0,120,212,0.6)',
-                        background: 'rgba(0,120,212,0.06)',
+                        border: `2px dashed rgba(${ACCENT_RGB}, 0.6)`,
+                        background: `rgba(${ACCENT_RGB}, 0.06)`,
                         borderRadius: 8,
                         transition: 'left 0.1s ease',
                     }}
