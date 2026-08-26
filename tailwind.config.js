@@ -11,6 +11,15 @@ module.exports = {
         inter: ["Inter", "Segoe UI", "system-ui", "sans-serif"],
         grotesk: ["Space Grotesk", "Segoe UI", "system-ui", "sans-serif"],
       },
+      // Type scale — bound to the --text-* custom properties in styles/globals.css
+      // so the scale has exactly one definition. Prefer these over raw text-xs/sm/base.
+      fontSize: {
+        meta: ["var(--text-meta)", { lineHeight: "1.45" }],
+        label: ["var(--text-label)", { lineHeight: "1.45" }],
+        body: ["var(--text-body)", { lineHeight: "1.65" }],
+        title: ["var(--text-title)", { lineHeight: "1.4" }],
+        display: ["var(--text-display)", { lineHeight: "1.2" }],
+      },
       colors: {
         "os-accent": "#0078d4",
         "os-accent-hover": "#106ebe",

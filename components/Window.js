@@ -207,13 +207,15 @@ function Window({
         onFocus?.(id);
     }, [maximized, onMaximize, id, onFocus]);
 
+    // Depth is carried by shadow size alone — no colored glow. A tinted halo on every
+    // focused window makes the whole desktop read as noisy; neutral shadows let the
+    // wallpaper and the title-bar tint do the work of signalling focus.
     const boxShadow = useMemo(() => {
         if (maximized || isMinimizing || snapped) return "none";
-        const c = themeColor;
-        if (isDragging) return `inset 0 1px 0 rgba(255,255,255,0.3), 0 0 32px ${c}4d, 0 35px 100px rgba(0,0,0,0.55)`;
-        if (focused)    return `inset 0 1px 0 rgba(255,255,255,0.3), 0 0 24px ${c}40, 0 24px 80px rgba(0,0,0,0.4)`;
+        if (isDragging) return "inset 0 1px 0 rgba(255,255,255,0.22), 0 32px 90px rgba(0,0,0,0.55), 0 6px 18px rgba(0,0,0,0.4)";
+        if (focused)    return "inset 0 1px 0 rgba(255,255,255,0.18), 0 24px 60px rgba(0,0,0,0.45), 0 4px 12px rgba(0,0,0,0.32)";
         return "inset 0 1px 0 rgba(255,255,255,0.08), 0 6px 20px rgba(0,0,0,0.18)";
-    }, [maximized, isMinimizing, snapped, isDragging, focused, themeColor]);
+    }, [maximized, isMinimizing, snapped, isDragging, focused]);
 
     const effectiveZIndex = pinned ? 9998 : zIndex;
 
@@ -258,8 +260,8 @@ function Window({
                 borderRadius: (maximized || snapped) ? 0 : 12,
                 boxShadow,
                 border: focused
-                    ? `1px solid ${themeColor}72`
-                    : "1px solid rgba(255,255,255,0.12)",
+                    ? "1px solid rgba(255,255,255,0.16)"
+                    : "1px solid rgba(255,255,255,0.09)",
                 backdropFilter: isMinimizing ? "none" : "blur(40px)",
                 background: "rgba(255, 255, 255, 0.1)",
                 transition: "box-shadow 0.2s ease, border-color 0.2s ease",
