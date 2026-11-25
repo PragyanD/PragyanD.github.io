@@ -37,32 +37,32 @@ export default function Support() {
 
           <div style={{ marginBottom: 20 }}>
             <h3 style={{ fontSize: 16, color: "#fff", marginBottom: 4 }}>Where is my data stored?</h3>
-            <p style={{ color: "#ccc", lineHeight: 1.7 }}>All data is stored locally on your device. There are no accounts, no cloud sync, and no servers. Your tasks, moods, and habits never leave your phone.</p>
+            <p style={{ color: "#ccc", lineHeight: 1.7 }}>Your tasks, habits, moods and progress are stored on your device. There are no accounts and no cloud sync. FocusStar sends data off your phone in only two cases: what you give an AI feature (see below), and an anonymous check of your subscription status.</p>
           </div>
 
           <div style={{ marginBottom: 20 }}>
             <h3 style={{ fontSize: 16, color: "#fff", marginBottom: 4 }}>How does Brain Dump work?</h3>
-            <p style={{ color: "#ccc", lineHeight: 1.7 }}>Brain Dump sends the text you type to an AI service (Claude or OpenAI) to organize it into tasks. Only the text you submit is sent — no other app data. Free users get 5 brain dumps per day; Pro users get 100.</p>
+            <p style={{ color: "#ccc", lineHeight: 1.7 }}>Brain Dump sends the text you type, or your voice recording if you dictate, to OpenAI through FocusStar&apos;s server, which organizes it into tasks. AI features are off until you allow them, and your health, mood, habit and calendar data are not sent. The free plan includes 5 AI uses per day; FocusStar+ includes 100.</p>
           </div>
 
           <div style={{ marginBottom: 20 }}>
-            <h3 style={{ fontSize: 16, color: "#fff", marginBottom: 4 }}>What does FocusStar Pro include?</h3>
-            <p style={{ color: "#ccc", lineHeight: 1.7 }}>Pro unlocks 100 daily AI brain dumps, cosmetic sky themes and star styles, advanced analytics, and more. All core productivity features are free.</p>
+            <h3 style={{ fontSize: 16, color: "#fff", marginBottom: 4 }}>What does FocusStar+ include?</h3>
+            <p style={{ color: "#ccc", lineHeight: 1.7 }}>FocusStar+ raises the AI limit to 100 uses per day and adds constellation sky customization, energy patterns over time, sharing your star map as an image, and unlimited routines. Tasks, habits, the focus timer and the constellation are free.</p>
           </div>
 
           <div style={{ marginBottom: 20 }}>
-            <h3 style={{ fontSize: 16, color: "#fff", marginBottom: 4 }}>How do I cancel FocusStar Pro?</h3>
-            <p style={{ color: "#ccc", lineHeight: 1.7 }}>Open the Settings app on your iPhone, tap your name at the top, then tap Subscriptions. Find FocusStar and tap Cancel Subscription. You can also manage your subscription directly at <a href="https://apps.apple.com/account/subscriptions" style={{ color: "#6cb4ff" }}>Apple Subscription Management</a>. If you cancel, you keep Pro features until the end of your current billing period.</p>
+            <h3 style={{ fontSize: 16, color: "#fff", marginBottom: 4 }}>How do I cancel FocusStar+?</h3>
+            <p style={{ color: "#ccc", lineHeight: 1.7 }}>Open the Settings app on your iPhone, tap your name at the top, then tap Subscriptions. Find FocusStar and tap Cancel Subscription. You can also manage your subscription directly at <a href="https://apps.apple.com/account/subscriptions" style={{ color: "#6cb4ff" }}>Apple Subscription Management</a>. If you cancel, you keep FocusStar+ features until the end of your current billing period.</p>
           </div>
 
           <div style={{ marginBottom: 20 }}>
             <h3 style={{ fontSize: 16, color: "#fff", marginBottom: 4 }}>Can I export my data?</h3>
-            <p style={{ color: "#ccc", lineHeight: 1.7 }}>Yes. Go to Settings and use the data export option to export your tasks, habits, and mood data.</p>
+            <p style={{ color: "#ccc", lineHeight: 1.7 }}>Yes. In Settings, choose Export All Data to save your tasks, habits, moods and other data as a JSON file.</p>
           </div>
 
           <div style={{ marginBottom: 20 }}>
             <h3 style={{ fontSize: 16, color: "#fff", marginBottom: 4 }}>My streak paused — is that a bug?</h3>
-            <p style={{ color: "#ccc", lineHeight: 1.7 }}>No! FocusStar uses forgiving streaks. When you miss a day, your streak pauses instead of resetting to zero. Pick up where you left off.</p>
+            <p style={{ color: "#ccc", lineHeight: 1.7 }}>No! FocusStar uses forgiving streaks. If you miss one day, your streak pauses instead of resetting, and it continues when you come back. Missing two days in a row resets it.</p>
           </div>
         </section>
 

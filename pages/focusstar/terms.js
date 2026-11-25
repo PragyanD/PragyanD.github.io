@@ -20,7 +20,7 @@ export default function Terms() {
       `}</style>
       <div style={{ maxWidth: 720, margin: "0 auto", padding: "40px 20px", fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", color: "#e0e0e0", backgroundColor: "#0a0a0a", minHeight: "100vh" }}>
         <h1 style={{ fontSize: 28, marginBottom: 8 }}>Terms of Service — FocusStar</h1>
-        <p style={{ color: "#888", marginBottom: 32 }}>Last updated: April 6, 2026</p>
+        <p style={{ color: "#888", marginBottom: 32 }}>Last updated: November 25, 2026</p>
 
         <Section title="1. Acceptance of Terms">
           <p>By downloading, installing, or using FocusStar (&ldquo;the App&rdquo;), you agree to these Terms of Service (&ldquo;Terms&rdquo;). If you do not agree, do not use the App. You must be at least 13 years old to use the App.</p>
@@ -38,25 +38,25 @@ export default function Terms() {
         </Section>
 
         <Section title="3. Subscriptions and Payments">
-          <p>FocusStar offers an optional auto-renewable subscription (&ldquo;FocusStar Pro&rdquo;) available as a monthly or yearly plan. FocusStar Pro unlocks premium features including additional AI brain dumps, cosmetic themes, and advanced analytics.</p>
+          <p>FocusStar offers an optional auto-renewable subscription (&ldquo;FocusStar+&rdquo;) available as a monthly or yearly plan. FocusStar+ raises the daily AI limit and unlocks premium features, including constellation sky customization, energy patterns over time, sharing your star map as an image, and unlimited routines.</p>
           <ul>
             <li>Payment is charged to your Apple ID account at confirmation of purchase.</li>
             <li>Your subscription automatically renews unless you turn off auto-renewal at least 24 hours before the end of the current billing period.</li>
             <li>Your account will be charged for renewal within 24 hours prior to the end of the current period at the rate of your selected plan.</li>
             <li>You can manage your subscription and turn off auto-renewal in your device&apos;s Account Settings at any time after purchase, or via <a href="https://apps.apple.com/account/subscriptions" style={{ color: "#6cb4ff" }}>Apple Subscription Management</a>.</li>
-            <li>If you cancel, you retain access to Pro features until the end of your current billing period.</li>
+            <li>If you cancel, you retain access to FocusStar+ features until the end of your current billing period.</li>
             <li>Any unused portion of a free trial period, if offered, is forfeited when you purchase a subscription.</li>
           </ul>
           <p>Subscription prices are displayed in the App at the point of purchase and may vary by region. The Developer reserves the right to change pricing; any price change will take effect at the start of your next billing cycle after notice.</p>
         </Section>
 
         <Section title="4. AI Features">
-          <p>The App&apos;s Brain Dump feature uses third-party AI services (Anthropic Claude API and OpenAI API) to process text you submit. By using this feature, you acknowledge that:</p>
+          <p>The App&apos;s optional AI features (organizing a brain dump into tasks, breaking a task into steps, estimating how long a task will take, and turning a voice recording into text) are processed by OpenAI. Requests reach OpenAI through a server operated by the Developer. AI features stay off until you allow them in the App, and you can turn them off at any time in Settings. By using them, you acknowledge that:</p>
           <ul>
-            <li>Only the text you explicitly submit is sent to the AI provider. No other app data is included.</li>
+            <li>When you use an AI feature, the App sends what you entered for it: the text of the brain dump, the title of the task, or your voice recording. Each request also carries random IDs for your device and your subscription, used to apply the daily AI limit, and a token from Apple showing that the request comes from a genuine copy of the App. Your health, mood, habit and calendar data are not sent to OpenAI.</li>
             <li>AI-generated output (task suggestions, organization) may not always be accurate, complete, or appropriate. You are responsible for reviewing and accepting any AI suggestions before acting on them.</li>
-            <li>AI features are subject to rate limits (5 per day for free users, 100 per day for Pro users) and may be unavailable due to third-party service outages.</li>
-            <li>Third-party AI providers process your data under their own terms and privacy policies.</li>
+            <li>AI features are subject to a daily limit (5 uses per day on the free plan, 100 per day with FocusStar+) and may be unavailable due to third-party service outages.</li>
+            <li>OpenAI processes what it receives under its own terms and policies.</li>
             <li>You must not submit illegal, harmful, or abusive content to the AI features.</li>
           </ul>
           <p>If you encounter objectionable or inappropriate AI-generated content, please report it to <a href="mailto:pragyan0506@gmail.com" style={{ color: "#6cb4ff" }}>pragyan0506@gmail.com</a>.</p>
@@ -73,11 +73,11 @@ export default function Terms() {
         </Section>
 
         <Section title="6. Calendar Data">
-          <p>If you grant calendar access, the App reads your events in read-only mode to display upcoming events and countdowns. Calendar data is never modified, stored externally, or shared.</p>
+          <p>If you grant calendar access, the App reads your events to show them alongside your plan. If you turn on &ldquo;Sync time blocks to Calendar&rdquo;, the App also adds the time blocks you plan to your calendar and updates or removes those events when you change the blocks. If you choose &ldquo;Block on calendar&rdquo; when starting a focus session, it adds an event for that session. The App does not change events it did not create. Calendar data is not sent to the Developer or to OpenAI.</p>
         </Section>
 
         <Section title="7. User Data and Privacy">
-          <p>Your use of the App is also governed by our <Link href="/focusstar/privacy" style={{ color: "#6cb4ff" }}>Privacy Policy</Link>. All task, habit, mood, and gamification data is stored locally on your device. The App does not require an account, does not collect personal information, and does not use analytics or advertising trackers.</p>
+          <p>Your use of the App is also governed by our <Link href="/focusstar/privacy" style={{ color: "#6cb4ff" }}>Privacy Policy</Link>. All task, habit, mood, and gamification data is stored locally on your device. The App does not require an account and does not use analytics or advertising trackers. The optional AI features and subscriptions involve the data described in Section 4 and in the Privacy Policy.</p>
         </Section>
 
         <Section title="8. Intellectual Property">

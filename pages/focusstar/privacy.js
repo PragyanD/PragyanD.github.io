@@ -19,30 +19,35 @@ export default function Privacy() {
       `}</style>
       <div style={{ maxWidth: 720, margin: "0 auto", padding: "40px 20px", fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", color: "#e0e0e0", backgroundColor: "#0a0a0a", minHeight: "100vh" }}>
         <h1 style={{ fontSize: 28, marginBottom: 8 }}>Privacy Policy — FocusStar</h1>
-        <p style={{ color: "#888", marginBottom: 32 }}>Last updated: April 6, 2026</p>
+        <p style={{ color: "#888", marginBottom: 32 }}>Last updated: November 25, 2026</p>
 
         <Section title="Summary">
           <ul>
-            <li>All your data stays on your device.</li>
-            <li>No accounts. No sign-up. No server.</li>
-            <li>AI features send only the text you choose to process. Nothing else.</li>
+            <li>Your tasks, habits, moods and progress are stored on your device. No accounts, no sign-up, no cloud sync.</li>
+            <li>AI features are optional and off until you allow them. When you use one, what you type or record is sent to OpenAI through a FocusStar server.</li>
+            <li>Your health, mood, habit and calendar data are not sent to OpenAI.</li>
             <li>No ads. No tracking. No analytics.</li>
           </ul>
         </Section>
 
         <Section title="Data Storage">
-          <p>All task, habit, mood, focus session, and gamification data is stored locally on your device using Apple&apos;s SwiftData framework. No data is transmitted to any server owned or operated by the Developer. There is no user account system and no cloud sync.</p>
+          <p>All task, habit, mood, focus session, and gamification data is stored locally on your device using Apple&apos;s SwiftData framework. There is no user account system and no cloud sync. The App sends data to a server operated by the Developer only for the AI features described below.</p>
           <p>If you use widgets, task and habit data is shared between the main app and widget extension via a local App Group container on your device. This data never leaves your device.</p>
         </Section>
 
-        <Section title="AI Features (Brain Dump)">
-          <p>The Brain Dump feature sends the text you enter to Anthropic&apos;s Claude API (primary) or OpenAI&apos;s API (fallback) for processing. Only the text you explicitly submit is sent. No other app data — including tasks, moods, health data, or usage patterns — is included in AI requests.</p>
-          <p>By using the Brain Dump feature, you consent to the transfer of the text you submit to servers operated by Anthropic (USA) and/or OpenAI (USA). This constitutes a cross-border transfer of data. These providers process your data according to their own privacy policies:</p>
+        <Section title="AI Features">
+          <p>The App has four optional AI features: organizing a brain dump into tasks, breaking a task into steps, estimating how long a task will take, and turning a voice recording into text. They are off until you allow them. The first time you use one, the App shows what will be sent and asks for your permission, and you can turn AI features off again at any time in Settings.</p>
+          <p>When you use an AI feature, the App sends:</p>
           <ul>
-            <li><a href="https://www.anthropic.com/privacy" style={{ color: "#6cb4ff" }}>Anthropic Privacy Policy</a></li>
-            <li><a href="https://openai.com/privacy" style={{ color: "#6cb4ff" }}>OpenAI Privacy Policy</a></li>
+            <li>the text of a brain dump you ask AI to organize;</li>
+            <li>the title of a task you ask AI to break down or estimate;</li>
+            <li>your voice recording, when you use voice input;</li>
+            <li>random IDs for this device and your subscription, used to apply the daily AI limit;</li>
+            <li>a token from Apple that shows the request comes from a genuine copy of FocusStar.</li>
           </ul>
-          <p>You can use the App without the Brain Dump feature. All other features work entirely offline.</p>
+          <p>Your health, mood, habit and calendar data are not sent to OpenAI.</p>
+          <p>Requests go to a server operated by the Developer, which forwards your text or recording to OpenAI (USA) for processing. This is a cross-border transfer of data. OpenAI processes what it receives under its own terms; see <a href="https://platform.openai.com/docs/guides/your-data" style={{ color: "#6cb4ff" }}>how OpenAI handles API data</a>.</p>
+          <p>Everything else in the App works without AI. The App sends nothing to OpenAI while AI features are off.</p>
           <p>If you encounter objectionable or inappropriate AI-generated content, please report it to <a href="mailto:pragyan0506@gmail.com" style={{ color: "#6cb4ff" }}>pragyan0506@gmail.com</a>.</p>
         </Section>
 
@@ -52,11 +57,11 @@ export default function Privacy() {
         </Section>
 
         <Section title="Calendar Data">
-          <p>If you grant permission, the App reads your calendar events to display upcoming events and time-until-next-event countdowns. Calendar data is read-only, never modified, and never transmitted externally.</p>
+          <p>If you grant permission, the App reads your calendar events to show them alongside your plan. If you turn on &ldquo;Sync time blocks to Calendar&rdquo; in Settings, the App also adds the time blocks you plan to your calendar and updates or removes those events when you change the blocks. If you choose &ldquo;Block on calendar&rdquo; when starting a focus session, it adds an event for that session. The App does not change events it did not create. Calendar data is not sent to the Developer or to OpenAI.</p>
         </Section>
 
         <Section title="Subscriptions">
-          <p>FocusStar Pro subscriptions are managed by RevenueCat. RevenueCat processes your subscription status using your anonymous App Store identifier. No personal information (name, email, etc.) is shared with RevenueCat. See <a href="https://www.revenuecat.com/privacy" style={{ color: "#6cb4ff" }}>RevenueCat&apos;s privacy policy</a>.</p>
+          <p>FocusStar+ is an optional subscription bought through Apple&apos;s App Store. The App uses RevenueCat to check whether a subscription is active, using a random, anonymous ID for your installation. No name or email address is shared with RevenueCat. See <a href="https://www.revenuecat.com/privacy" style={{ color: "#6cb4ff" }}>RevenueCat&apos;s privacy policy</a>.</p>
         </Section>
 
         <Section title="Data Collection Summary">
@@ -71,9 +76,10 @@ export default function Privacy() {
             <tbody>
               {[
                 ["Tasks, habits, moods", "Stored locally", "No"],
-                ["Brain dump text", "Sent to AI provider", "Anthropic/OpenAI"],
+                ["Brain dump text, task titles, voice recordings (only when you use an AI feature)", "Sent through the FocusStar server", "OpenAI"],
+                ["Random device and subscription IDs, Apple device-check token (with each AI request)", "Sent to the FocusStar server", "See “AI Features”"],
                 ["HealthKit data", "Read locally", "No"],
-                ["Calendar events", "Read locally", "No"],
+                ["Calendar events", "Read locally; written when calendar sync is on", "No"],
                 ["Subscription status", "Via RevenueCat", "Anonymous ID only"],
                 ["Usage analytics", "No", "No"],
                 ["Advertising data", "No", "No"],
@@ -90,12 +96,12 @@ export default function Privacy() {
         </Section>
 
         <Section title="Data Retention and Deletion">
-          <p>All data is stored locally on your device. You can delete all app data at any time by deleting the App or using the data reset option in Settings. No data is retained by the Developer after deletion because no data is ever transmitted to the Developer&apos;s servers.</p>
+          <p>Data on your device stays there until you delete it. You can delete it at any time by deleting the App, or with Reset All Data or Delete Account in Settings. These do not remove the random device ID used for the daily AI limit, your anonymous subscription ID, or events the App added to your calendar. To ask about, or request deletion of, anything linked to your device or subscription ID, email <a href="mailto:pragyan0506@gmail.com" style={{ color: "#6cb4ff" }}>pragyan0506@gmail.com</a>.</p>
         </Section>
 
         <Section title="Your Privacy Rights">
-          <p>Because FocusStar does not collect, store, or transmit personal data to any server, there is no personal data held by the Developer to access, correct, or delete. HealthKit and calendar data are read locally and never transmitted.</p>
-          <p>You have the right to withdraw consent for any data processing at any time. For HealthKit and calendar data, revoke access in iOS Settings. For the Brain Dump feature, simply stop using the feature — no prior submissions are stored by the Developer.</p>
+          <p>Almost everything FocusStar uses is on your device and under your control. HealthKit data is read locally and never transmitted. For data handled by the FocusStar server, RevenueCat or OpenAI when you use AI features or a subscription, contact the Developer for help with access, correction or deletion requests.</p>
+          <p>You have the right to withdraw consent for any data processing at any time. For HealthKit and calendar data, revoke access in iOS Settings. For AI features, turn them off in the App&apos;s Settings.</p>
           <p>This applies regardless of your jurisdiction, including under the Digital Personal Data Protection Act, 2023 (India), the IT (SPDI) Rules, 2011 (India), the GDPR (EU), and the CCPA (California).</p>
         </Section>
 
@@ -104,7 +110,7 @@ export default function Privacy() {
         </Section>
 
         <Section title="Children's Privacy">
-          <p>The App is intended for users aged 13 and above. The App does not knowingly collect or transmit data from children under 13. All data is stored locally on the device.</p>
+          <p>The App is intended for users aged 13 and above. The App does not knowingly collect or transmit data from children under 13.</p>
         </Section>
 
         <Section title="Changes to This Policy">
