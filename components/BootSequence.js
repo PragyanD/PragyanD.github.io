@@ -99,7 +99,7 @@ export default function BootSequence({ onComplete }) {
             aria-label="Boot sequence — press any key to skip"
             onClick={handleSkip}
             onKeyDown={handleSkip}
-            className="fixed inset-0 z-[1000] bg-black text-[#00ff41] font-mono p-10 flex flex-col items-start justify-start select-none cursor-none outline-none"
+            className="boot-screen fixed inset-0 z-[1000] bg-black text-[#00ff41] font-mono p-10 flex flex-col items-start justify-start select-none cursor-none outline-none"
         >
             {/* CRT scanlines */}
             <div className="absolute inset-0 pointer-events-none z-10" style={{
