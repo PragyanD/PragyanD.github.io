@@ -1,153 +1,6 @@
 import { useState, useRef, useEffect, useCallback } from "react";
+import { PROFILE } from "../../lib/site";
 
-const PROJECTS = [
-    {
-        name: "Scene Recognition AI",
-        logo: "https://upload.wikimedia.org/wikipedia/commons/2/2d/Tensorflow_logo.svg",
-        stack: ["PyTorch", "Python", "Deep Learning"],
-        description: "CNN-based scene classifier achieving 93% accuracy on MiniPlaces dataset. Optimized via hyperparameter tuning, data augmentation, batch normalization, and learning rate scheduling.",
-        highlight: "Machine Learning",
-        color: "#a855f7",
-        github: "https://github.com/PragyanD/scene-recognition",
-        demo: null,
-        links: [],
-        details: {
-            challenge: "Scene recognition requires understanding complex spatial relationships and contextual cues across 100+ scene categories, where naive models plateau around 70% accuracy.",
-            approach: "Built a CNN pipeline with aggressive data augmentation (random crops, flips, color jitter), batch normalization for training stability, and cosine annealing learning rate scheduling to escape local minima.",
-            impact: "Achieved 93% top-5 accuracy on the MiniPlaces benchmark, significantly outperforming the baseline model through systematic hyperparameter optimization.",
-        },
-    },
-    {
-        name: "Proton — Discord Bot",
-        logo: "https://www.pngall.com/wp-content/uploads/15/Atom-PNG-Photos.png",
-        stack: ["Node.js", "JavaScript", "FFmpeg", "YTDL"],
-        description: "Multipurpose Discord bot for server admin, music playback, and user verification. Streams audio from YouTube via YTDL + FFmpeg for real-time audio processing.",
-        highlight: "Distributed Systems",
-        color: "#38bdf8",
-        github: null,
-        demo: null,
-        links: [],
-        details: {
-            challenge: "Discord servers needed a single bot to handle moderation, music streaming, and member verification without relying on multiple third-party bots with conflicting permissions.",
-            approach: "Designed an event-driven Node.js architecture with FFmpeg audio pipelines for low-latency YouTube streaming and a role-based verification system for new member onboarding.",
-            impact: "Deployed across multiple servers, consolidating 3+ separate bots into one reliable service with real-time audio processing and automated server management.",
-        },
-    },
-    {
-        name: "BISS Encryption (TSDuck)",
-        logo: "https://avatars.githubusercontent.com/u/29593658?s=200&v=4",
-        stack: ["C", "Bouncy Castle", "DVB/ETSI", "TSDuck"],
-        description: "Developed a proprietary patch for DTV Innovations which added support for BISS-1/E/CA encryption for real-time video scrambling.",
-        highlight: "Multimedia Encryption",
-        color: "#34c759",
-        github: null,
-        demo: null,
-        links: [],
-        details: {
-            challenge: "DTV Innovations required BISS encryption support for live broadcast transport streams, a capability not natively available in the open-source TSDuck toolkit.",
-            approach: "Implemented BISS-1, BISS-E, and BISS-CA encryption modes in C, integrating with TSDuck's plugin architecture and conforming to DVB/ETSI standards for real-time transport stream scrambling.",
-            impact: "Delivered a production-grade encryption patch adopted by DTV Innovations for their commercial broadcast infrastructure, enabling compliant real-time video scrambling.",
-        },
-    },
-    {
-        name: "Apache AGE Contributions",
-        logo: "https://news.apache.org/wp-content/uploads/2024/04/age_highres.png",
-        stack: ["C", "PostgreSQL", "Go", "Python"],
-        description: "Contributed to Apache AGE graph database extension for PostgreSQL. Implemented Cypher query parsing, graph traversal, and mitigated SQL injection vulnerabilities.",
-        highlight: "Graph Databases",
-        color: "#0078d4",
-        github: null,
-        demo: null,
-        links: [],
-        details: {
-            challenge: "Apache AGE needed expanded Cypher query support and had unresolved SQL injection vectors in its query translation layer between Cypher and PostgreSQL.",
-            approach: "Implemented new Cypher parsing functions in C, added graph traversal operators, and audited the query translation pipeline to identify and patch injection vulnerabilities.",
-            impact: "Merged contributions to an Apache Foundation project used by thousands of developers, hardening security and extending query language coverage for the graph database extension.",
-        },
-    },
-    {
-        name: "Portfolio — This Website",
-        logo: "/favicon.png",
-        stack: ["Next.js", "React", "Tailwind CSS"],
-        description: "Interactive portfolio styled as a desktop OS, complete with a boot sequence, windowed apps, and a dark theme. Built with Next.js and deployed via GitHub Pages.",
-        highlight: "Web Development",
-        color: "#38bdf8",
-        github: "https://github.com/PragyanD/PragyanD.github.io",
-        demo: "https://pragyand.github.io",
-        links: [],
-        details: {
-            challenge: "Traditional portfolio sites feel static and forgettable. The goal was to create an immersive, memorable experience that showcases both design sensibility and engineering skill.",
-            approach: "Built a full desktop OS simulation with draggable/resizable windows, a taskbar, spotlight search, boot sequence, and multiple windowed apps — all in Next.js with Tailwind CSS.",
-            impact: "A fully interactive portfolio OS that stands out from conventional sites, featuring real window management, theme switching, and a polished user experience deployed via GitHub Pages.",
-        },
-    },
-    {
-        name: "FlappyAI",
-        logo: null,
-        icon: "\uD83D\uDC26",
-        stack: ["JavaScript", "NEAT", "HTML Canvas"],
-        description: "NEAT algorithm that evolves a neural network to play Flappy Bird optimally. Goes from zero to perfect play in ~20 generations.",
-        highlight: "Neuroevolution",
-        color: "#a855f7",
-        github: "https://github.com/PragyanD/FlappyAI",
-        demo: null,
-        links: [],
-        details: {
-            challenge: "Training a neural network to play Flappy Bird without any labeled data or reward shaping — relying purely on evolutionary strategies to discover optimal play.",
-            approach: "Implemented the NEAT (NeuroEvolution of Augmenting Topologies) algorithm in JavaScript, evolving both network weights and topology through speciation and crossover.",
-            impact: "Agents evolve from random flailing to perfect, indefinite play in approximately 20 generations, demonstrating the power of evolutionary approaches over traditional RL for simple control tasks.",
-        },
-    },
-    {
-        name: "Pordle",
-        logo: null,
-        icon: "\uD83D\uDFE9",
-        stack: ["HTML", "CSS", "JavaScript"],
-        description: "A faithful Wordle clone built with vanilla HTML/CSS/JS. Features daily words, color-coded feedback, and on-screen keyboard.",
-        highlight: "Web Game",
-        color: "#0078d4",
-        github: "https://github.com/PragyanD/Pordle",
-        demo: "https://pragyand.github.io/Pordle/",
-        links: [],
-        details: {
-            challenge: "Recreating the addictive Wordle gameplay loop with no frameworks — just vanilla web technologies — while keeping the daily word sync and keyboard interaction faithful to the original.",
-            approach: "Built with pure HTML/CSS/JS using a deterministic daily word algorithm, CSS grid for the letter board, and event listeners for both physical and on-screen keyboard input.",
-            impact: "A lightweight, framework-free web game with daily word rotation and full keyboard support, playable instantly at a static URL with zero load time.",
-        },
-    },
-    {
-        name: "MNIST Classifier",
-        logo: "https://www.vectorlogo.zone/logos/pytorch/pytorch-icon.svg",
-        stack: ["Python", "PyTorch", "CNN"],
-        description: "CNN trained on handwritten digit recognition achieving high accuracy on the MNIST benchmark dataset.",
-        highlight: "Machine Learning",
-        color: "#a855f7",
-        github: "https://github.com/PragyanD/MNIST-Classifier",
-        demo: null,
-        links: [],
-        details: {
-            challenge: "Building a robust digit classifier that generalizes well across varied handwriting styles in the MNIST benchmark while keeping the architecture efficient.",
-            approach: "Designed a convolutional neural network with dropout regularization and optimized the training loop with learning rate scheduling in PyTorch.",
-            impact: "Achieved high classification accuracy on the MNIST test set, serving as a foundational deep learning project demonstrating CNN architecture design and training best practices.",
-        },
-    },
-    {
-        name: "HealthSage",
-        logo: "https://raw.githubusercontent.com/devicons/devicon/master/icons/flutter/flutter-original.svg",
-        stack: ["Flutter", "Dart"],
-        description: "Cross-platform wellness tracking app built with Flutter. Tracks health metrics and provides personalized insights.",
-        highlight: "Mobile App",
-        color: "#38bdf8",
-        github: "https://github.com/PragyanD/HealthSage",
-        demo: null,
-        links: [],
-        details: {
-            challenge: "Health tracking apps often require separate iOS and Android codebases, leading to inconsistent experiences and doubled development effort.",
-            approach: "Built a unified cross-platform app with Flutter, using Dart for shared business logic and Flutter widgets for a consistent, native-feeling UI across both platforms.",
-            impact: "A single codebase delivering a polished wellness tracking experience on both iOS and Android, with personalized health insights and metric visualization.",
-        },
-    },
-];
 
 function ProjectCard({ project, t }) {
     const [expanded, setExpanded] = useState(false);
@@ -290,7 +143,7 @@ function ProjectCard({ project, t }) {
             )}
 
             {/* Links */}
-            {project.links.length > 0 && (
+            {project.links?.length > 0 && (
                 <div className="flex gap-2">
                     {project.links.map((link) => (
                         <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer"
@@ -380,7 +233,7 @@ export default function ProjectsApp({ darkTheme = false }) {
     return (
         <div className="w-full h-full overflow-y-auto os-scroll p-8" style={{ background: t.containerBg }}>
             <div className="grid grid-cols-2 gap-6">
-                {PROJECTS.map((project) => (
+                {PROFILE.projects.map((project) => (
                     <ProjectCard key={project.name} project={project} t={t} />
                 ))}
             </div>
@@ -395,7 +248,7 @@ export default function ProjectsApp({ darkTheme = false }) {
                     ].map(repo => (
                         <a
                             key={repo.name}
-                            href={`https://github.com/PragyanD/${repo.name}`}
+                            href={`${PROFILE.links.github}/${repo.name}`}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="p-3 rounded-xl transition-colors"
@@ -410,7 +263,7 @@ export default function ProjectsApp({ darkTheme = false }) {
                     ))}
                 </div>
                 <a
-                    href="https://github.com/PragyanD"
+                    href={PROFILE.links.github}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="block mt-3 text-center text-xs text-blue-400 hover:text-blue-300 transition-colors"

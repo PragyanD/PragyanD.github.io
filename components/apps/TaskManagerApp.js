@@ -1,80 +1,7 @@
 import { useState, useEffect } from "react";
+import { PROFILE, displayUrl } from "../../lib/site";
 
-const EXPERIENCES = [
-    {
-        name: "DTV Innovations",
-        title: "Software Engineer",
-        location: "Elgin, IL",
-        duration: "Apr 2024 – Jun 2025",
-        cpu: 87,
-        memory: 72,
-        status: "Completed",
-        description: [
-            "Low-latency video encoding pipeline (VAAPI, FFmpeg, Intel Quick Sync) — sub-100ms broadcast streaming",
-            "BISS encryption support (BISS-1/E/CA) via Bouncy Castle & TSDuck — patches merged upstream",
-            "Real-time DASH playback monitor in JavaScript — 40% reduction in QA cycle time",
-            "Java-C JNI interoperability layer + modular menu framework (60% less code duplication)",
-        ],
-        color: "#34c759",
-        stack: ["C", "Java", "JavaScript", "FFmpeg", "JNI"],
-        logo: "https://www.dtvinnovations.com/images/logo.png",
-    },
-    {
-        name: "Synkriom",
-        title: "Software Engineer",
-        location: "Piscataway, NJ",
-        duration: "Apr 2023 – Apr 2024",
-        cpu: 74,
-        memory: 61,
-        status: "Completed",
-        description: [
-            "Dockerized microservices with Flask/Python — RESTful APIs with rate limiting & monitoring",
-            "OpenAI Whisper + LangChain pipeline converting interview recordings to structured assessments",
-            "GPT-based recruiting platform with semantic embeddings — 15% improvement in matching accuracy",
-        ],
-        color: "#0078d4",
-        stack: ["Python", "Flask", "Docker", "LangChain", "OpenAI"],
-        logo: "https://synkriom.com/wp-content/uploads/2023/10/synk_logo.png",
-    },
-    {
-        name: "SKAI Worldwide",
-        title: "Software Engineer Intern",
-        location: "San Francisco, CA",
-        duration: "Sep 2022 – Dec 2022",
-        cpu: 53,
-        memory: 44,
-        status: "Completed",
-        description: [
-            "Contributed to Apache AGE — open-source PostgreSQL graph extension (C implementation)",
-            "Implemented Cypher query parsing and graph traversal algorithms for scalable operations",
-            "Mitigated SQL/Cypher injection vulnerabilities in Go and Python drivers",
-        ],
-        color: "#febc2e",
-        stack: ["C", "PostgreSQL", "Go", "Python"],
-        logo: "https://skaiworldwide.com/thumb_meta.jpeg",
-    },
-];
-
-const EDUCATION = {
-    name: "UW-Madison",
-    title: "B.S. Computer Science",
-    location: "Madison, WI",
-    duration: "Aug 2019 – Dec 2022",
-    cpu: 50,
-    memory: 100,
-    status: "Completed",
-    color: "#c5050c",
-    logo: "https://brand.wisc.edu/content/uploads/2023/09/crest-only-logo-print-color.png",
-    courses: [
-        "CS 354: Machine Organization and Programming",
-        "CS 506: Software Engineering",
-        "CS 537: Introduction to Operating Systems",
-        "CS 540: Introduction to Artificial Intelligence",
-        "CS 577: Introduction to Algorithms",
-        "CS 642: Introduction to Information Security",
-        "PHILOS 551: Philosophy of the Mind"
-    ].sort()
-};
+const { experience: EXPERIENCES, education: EDUCATION } = PROFILE;
 
 const SKILLS_PERF = [
     { name: "Python", value: 87 },
@@ -320,7 +247,7 @@ export default function TaskManagerApp({ darkTheme = false }) {
                                             />
                                         </div>
                                         <div>
-                                            <p className="text-xs font-semibold" style={{ color: t.name }}>{exp.name}</p>
+                                            <p className="text-xs font-semibold" style={{ color: t.name }}>{exp.company}</p>
                                             <p className="text-xs" style={{ color: t.subtitle }}>{exp.title}</p>
                                         </div>
                                     </div>
@@ -358,7 +285,7 @@ export default function TaskManagerApp({ darkTheme = false }) {
                                             </div>
                                         </div>
                                         <ul className="space-y-1.5">
-                                            {exp.description.map((d, j) => (
+                                            {exp.highlights.map((d, j) => (
                                                 <li key={j} className="flex gap-2 text-xs" style={{ color: t.expandText, fontFamily: "system-ui, sans-serif" }}>
                                                     <span style={{ color: exp.color, flexShrink: 0 }}>▸</span>
                                                     <span>{d}</span>
@@ -393,8 +320,8 @@ export default function TaskManagerApp({ darkTheme = false }) {
                                         />
                                     </div>
                                     <div>
-                                        <p className="text-xs font-semibold" style={{ color: t.name }}>{EDUCATION.name}</p>
-                                        <p className="text-xs" style={{ color: t.subtitle }}>{EDUCATION.title}</p>
+                                        <p className="text-xs font-semibold" style={{ color: t.name }}>{EDUCATION.school}</p>
+                                        <p className="text-xs" style={{ color: t.subtitle }}>{EDUCATION.degree}</p>
                                     </div>
                                 </div>
                                 <HardwareValue baseValue={EDUCATION.cpu} color={EDUCATION.color} darkTheme={darkTheme} />
@@ -472,11 +399,11 @@ export default function TaskManagerApp({ darkTheme = false }) {
                             { label: "OS", value: "PDOS 2.0.26-release" },
                             { label: "Architecture", value: "Full-Stack · Systems" },
                             { label: "Uptime", value: getUptime() },
-                            { label: "Base", value: "UW-Madison, B.S. Computer Science" },
+                            { label: "Base", value: `${EDUCATION.school}, ${EDUCATION.degree}` },
                             { label: "Logged in since", value: "December 2022" },
-                            { label: "Available for", value: "Full-time · Remote or Hybrid" },
-                            { label: "Location", value: "Bengaluru, India" },
-                            { label: "Certifications", value: "AWS Certified Cloud Practitioner" },
+                            { label: "Available for", value: `Full-time · ${PROFILE.availability.mode}` },
+                            { label: "Location", value: PROFILE.location },
+                            { label: "Certifications", value: PROFILE.certifications.map((cert) => cert.name).join(", ") },
                         ].map(({ label, value }) => (
                             <div key={label} className="p-3 rounded" style={{ background: t.detailCardBg, border: `1px solid ${t.detailCardBorder}` }}>
                                 <p className="text-xs font-semibold mb-0.5" style={{ color: t.detailLabel }}>{label}</p>
@@ -484,7 +411,7 @@ export default function TaskManagerApp({ darkTheme = false }) {
                             </div>
                         ))}
                         <a
-                            href="https://github.com/PragyanD"
+                            href={PROFILE.links.github}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="p-3 rounded block"
@@ -493,10 +420,10 @@ export default function TaskManagerApp({ darkTheme = false }) {
                             onMouseLeave={e => { e.currentTarget.style.borderColor = t.detailCardBorder; }}
                         >
                             <p className="text-xs font-semibold mb-0.5" style={{ color: t.detailLabel }}>GitHub</p>
-                            <p className="text-xs" style={{ color: "#0078d4" }}>github.com/PragyanD ↗</p>
+                            <p className="text-xs" style={{ color: "#0078d4" }}>{displayUrl(PROFILE.links.github)} ↗</p>
                         </a>
                         <a
-                            href="https://www.linkedin.com/in/daspragyan"
+                            href={PROFILE.links.linkedin}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="p-3 rounded block"
@@ -505,7 +432,7 @@ export default function TaskManagerApp({ darkTheme = false }) {
                             onMouseLeave={e => { e.currentTarget.style.borderColor = t.detailCardBorder; }}
                         >
                             <p className="text-xs font-semibold mb-0.5" style={{ color: t.detailLabel }}>LinkedIn</p>
-                            <p className="text-xs" style={{ color: "#0078d4" }}>linkedin.com/in/daspragyan ↗</p>
+                            <p className="text-xs" style={{ color: "#0078d4" }}>{displayUrl(PROFILE.links.linkedin)} ↗</p>
                         </a>
                     </div>
                 </div>
